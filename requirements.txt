@@ -1,0 +1,6 @@
+matplotlib
+numpy
+onnx
+onnxruntime
+pandas
+torch

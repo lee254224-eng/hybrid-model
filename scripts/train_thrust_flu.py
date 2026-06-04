@@ -23,20 +23,26 @@ import json
 import os
 import sys
 
+import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data_split_utils import format_file_list, prepare_shared_split, print_shared_split_status  # noqa: E402
-from hdvio2_thrust_net_flu import (  # noqa: E402
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(PROJECT_ROOT, "src"))
+
+from neurobem.csv_loader import load_csv_to_flight  # noqa: E402
+from neurobem.data_split_utils import (  # noqa: E402
+    format_file_list,
+    prepare_shared_split,
+    print_shared_split_status,
+)
+from neurobem.hdvio2_thrust_net_flu import (  # noqa: E402
     ThrustResidualTCN,
     ThrustTrainDataset,
     preintegrate,
     train_epoch,
     validate,
 )
-from csv_loader import load_csv_to_flight  # noqa: E402
-import numpy as np
 
 def parse_args():
     parser = argparse.ArgumentParser()

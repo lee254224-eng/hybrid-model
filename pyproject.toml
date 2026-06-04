@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurobem"
+version = "0.1.0"
+description = "Residual thrust and torque models for HDVIO2.0-style FLU body-frame CSV data."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "onnx",
+    "onnxruntime",
+    "pandas",
+    "torch",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

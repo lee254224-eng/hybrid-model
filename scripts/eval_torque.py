@@ -24,7 +24,8 @@ import pandas as pd
 
 matplotlib.use("Agg")
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(PROJECT_ROOT, "src"))
 
 DEFAULT_MASS = 0.752
 DEFAULT_CT = 1.562522e-6
@@ -207,7 +208,7 @@ def run_tcn(
 
 def _load_torch_model(pt_path: str, device: torch.device):
     import torch
-    from hdvio2_torque_net_flu import TorqueResidualTCN
+    from neurobem.hdvio2_torque_net_flu import TorqueResidualTCN
 
     ckpt = torch.load(pt_path, map_location=device)
     ckpt_args = ckpt.get("args", {}) if isinstance(ckpt, dict) else {}

@@ -13,27 +13,12 @@ Expected CSV columns include:
 from __future__ import annotations
 
 import glob
-import os
-import sys
 from typing import Optional
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-try:
-    from hdvio2_thrust_net import FlightWindow
-except ModuleNotFoundError:
-    from dataclasses import dataclass
-
-    @dataclass
-    class FlightWindow:
-        t: np.ndarray
-        thrust_cmd: np.ndarray
-        gyro: np.ndarray
-        p_W: np.ndarray
-        v_W: np.ndarray
-        q_WB: np.ndarray
+from .hdvio2_thrust_net_flu import FlightWindow
 
 
 DEFAULT_MASS = 0.752
@@ -203,7 +188,7 @@ if __name__ == "__main__":
     )
 
     try:
-        from hdvio2_thrust_net import ThrustTrainDataset
+        from .hdvio2_thrust_net_flu import ThrustTrainDataset
 
         print("\n=== Training pipeline example ===")
         ds = ThrustTrainDataset([flight], dt=0.01, buffer_len=5, preint_len=10)
